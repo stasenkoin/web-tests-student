@@ -67,6 +67,39 @@ npm run report
 
 Все пять TODO относятся к одному тесту. Локаторы найдите самостоятельно в DevTools. Подробности и критерии готовности — в [задании первой практики](docs/01-first-test.md).
 
+## Практика по архитектуре: структура проекта
+
+Первый тест перенесён на Page Object в `tests/practice/login.spec.js`, прежний `tests/empty-login.spec.js` удалён.
+
+| Модуль | Назначение |
+| --- | --- |
+| `configs/environment.js` | Читает `.env` (если файл есть), отдаёт `BASE_URL` и `loadCredentials()` — email и пароль учебного аккаунта |
+| `helpers/auth.js` | `login(request, credentials)` — вход через `POST /api/v1/auth/login`; `applyAuthToLocalStorage(page, auth)` — запись сессии в localStorage |
+| `fixtures/auth.fixture.js` | Фикстура `authedPage`: страница, на которой учебный пользователь уже вошёл |
+| `pages/basePage.js` | Базовый Page Object: хранит `page`, открывает путь |
+| `pages/mainPage.js` | Главная страница: форма входа, меню пользователя, переход в профиль |
+| `pages/loginPopupPage.js` | Форма входа: кнопка отправки и сообщения об ошибках |
+| `pages/profilePage.js` | Профиль: email пользователя |
+| `tests/practice/login.spec.js` | Тесты «Пустая форма» (гость) и «Вход через API» (`authedPage`) |
+
+### Настройка учебного аккаунта
+
+```bash
+cp .env.example .env
+```
+
+В `.env` заполните `E2E_USER_EMAIL` и `E2E_USER_PASSWORD`. Файл `.env` исключён из Git. Без него гостевые тесты запускаются, а тест входа через API сообщит, каких переменных не хватает.
+
+### Запуск
+
+```bash
+npm test -- tests/practice
+npm test -- tests/practice -g "пустая форма"
+npm test -- tests/practice -g "email учебного аккаунта"
+npm test -- tests/practice --repeat-each=3
+npm run report
+```
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
