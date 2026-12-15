@@ -100,6 +100,51 @@ npm test -- tests/practice --repeat-each=3
 npm run report
 ```
 
+## Лабораторная работа: публикация объявления и избранное
+
+10 UI-тестов: 5 в `tests/create` (публикация объявления) и 5 в `tests/favorites` (избранное гостя).
+
+| Модуль | Назначение |
+| --- | --- |
+| `helpers/advertisements.js` | API объявлений: создание с фото, получение, удаление только своих объявлений после проверки владельца |
+| `helpers/testData.js` | Уникальные данные объявления и формат цены |
+| `fixtures/auth.fixture.js` | `apiAuth` — сессия учебного пользователя через API, `authedPage` — авторизованная страница |
+| `fixtures/advertisements.fixture.js` | `createdAds` — запоминает ID объявлений, созданных через UI, и запросы на создание; `seedAds(count)` — создаёт объявления через API для гостевых тестов. Обе фикстуры удаляют свои объявления после теста, в том числе после падения |
+| `pages/mainPage.js` | Каталог: поиск, карточки, сердечко, меню пользователя |
+| `pages/createAdPage.js` | Форма создания объявления и сообщения валидации |
+| `pages/myAdsPage.js` | «Мои объявления» |
+| `pages/adPage.js` | Страница объявления |
+| `pages/favoritesPage.js` | Избранное: заголовок, пустое состояние, поиск, карточки |
+| `pages/loginPage.js` | Страница входа |
+
+### Настройка
+
+```bash
+npm ci
+npx playwright install chromium
+cp .env.example .env
+```
+
+В `.env` укажите `E2E_USER_EMAIL` и `E2E_USER_PASSWORD` учебного аккаунта. Он нужен для публикации объявления и для подготовки данных через API в тестах избранного; в браузере тесты избранного работают гостем.
+
+### Запуск
+
+```bash
+npx playwright test tests/create
+npx playwright test tests/favorites
+npx playwright test tests/create -g "пустая форма"
+npx playwright test tests/create tests/favorites --repeat-each=3
+npx playwright test
+```
+
+### Отчёт
+
+```bash
+npx playwright show-report
+```
+
+При падении в отчёте доступны скриншот и trace (`npx playwright show-trace <путь к trace.zip>`).
+
 ## Сохранение работы
 
 После выполнения задания проверьте состав изменений, создайте коммит и отправьте его в свой форк:
